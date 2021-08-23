@@ -2,8 +2,10 @@
 ## Section 1: Connecting Players
 
 Things I learned during this section:
-1. Connecting multiple players locally through the editor.
-2. Connecting multiple players locally through the command line.
+
+_**1. Connecting multiple players locally through the editor.**_
+
+_**2. Connecting multiple players locally through the command line.**_
 
 **Command structure:** `"[Path to UnrealEditor.exe]" "[Path to project .uproject file]" [Extra params]`
 
@@ -15,7 +17,24 @@ Things I learned during this section:
 
 `-log` is used to get more output from the console.
 
-3. How to replicate AActor's and the movement by using `SetReplicates(true)` & `SetReplicatesMovement(true)`.
+_**3. How to replicate AActor's and the movement by using `SetReplicates(true)` & `SetReplicatesMovement(true)`.**_
+
+**Begin play of an actor in the scene:**
+
+```cpp
+void AMovingPlatform::BeginPlay()
+{
+    Super::BeginPlay();
+    
+    // Check if the actor has authority
+    if (HasAuthority())
+    {
+        SetReplicates(true);
+        SetReplicateMovement(true);
+    }
+}
+```
+
 4. Hosting & Joining servers with ServerTravel & ClientTravel.
 
 ## Section 2: Menu System
