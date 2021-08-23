@@ -307,6 +307,51 @@ Things I learned during this section:
 
 ### _**1. Remote procedure calls (RPC's)**_
 
+Direct quote from [here.](https://docs.unrealengine.com/4.27/en-US/InteractiveExperiences/Networking/Actors/RPCs/)
+
+> RPCs (Remote Procedure Calls) are functions that are called locally, but executed remotely on another machine (separate from the calling machine).
+>
+> RPC functions can be very useful and allow either the client or the server to send messages to each other over a network connection.
+>
+> The primary use case for these features are to do unreliable gameplay events that are transient or cosmetic in nature. These could include events that do things such as play sounds, spawn particles, or do other temporary effects that are not crucial to the Actor functioning. Previously these types of events would often be replicated via Actor properties.
+
 ### _**2. How to use RPC's to execute code remotely. (Basically calling a move function on the client side and validating and executing the movement code on the server side.)**_
+
+Using RPC's for moving. The client calls the RPC function and the the input gets validated and the code gets executed on the server.
+
+```cpp
+
+//.h file
+UFUNCTION(Server, Reliable, WithValidation) // Code is executed on the server, call NEEDS to arrive at the server, input needs to get validated
+void Server_MoveForward(float Value);
+
+UFUNCTION(Server, Reliable, WithValidation)
+void Server_MoveRight(float Value);
+
+//.cpp file
+// Every function declaration in the header gets 2 functions: Implementation and Validation
+
+void AGoKart::Server_MoveForward_Implementation(float Value)
+{
+	Throttle = Value;
+}
+
+bool AGoKart::Server_MoveForward_Validate(float Value)
+{
+        // Checks if the value is within -1 and 1
+	return FMath::Abs(Value) <= 1;
+}
+
+void AGoKart::Server_MoveRight_Implementation(float Value)
+{
+	SteeringThrow = Value;
+}
+
+bool AGoKart::Server_MoveRight_Validate(float Value)
+{
+	return FMath::Abs(Value) <= 1;
+}
+
+```
 
 ### _**3. How to replicate properties.**_
