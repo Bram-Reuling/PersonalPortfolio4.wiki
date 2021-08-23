@@ -37,6 +37,26 @@ void AMovingPlatform::BeginPlay()
 
 4. Hosting & Joining servers with ServerTravel & ClientTravel.
 
+**Hosting a server with ServerTravel:**
+
+ServerTravel is called in the game instance, but can be called everywhere on the **SERVER**.
+
+> GameInstance: high-level manager object for an instance of the running game. Spawned at game creation and not destroyed until game instance is shut down. Running as a standalone game, there will be one of these. Running in PIE (play-in-editor) will generate one of these per PIE instance.
+
+```cpp
+void UPuzzlePlatformsGameInstance::Host()
+{
+    // Getting the current world. UWorld has the travel function
+    UWorld* World = GetWorld();
+
+    // Ensure that World is not a null pointer
+    if (!ensure(World != nullptr)) return;
+    
+    // Travel with all the connected clients to a new map.
+    World->ServerTravel("/Game/ThirdPersonCPP/Maps/ThirdPersonExampleMap");
+}
+```
+
 ## Section 2: Menu System
 
 Things I learned during this section:
