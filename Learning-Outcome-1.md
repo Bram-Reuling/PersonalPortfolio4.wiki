@@ -208,7 +208,98 @@ We also need to add the Steam Networking plugin into the project from the plugin
 
 ### _**4. How to create, find, destroy and join sessions.**_
 
+**Creating sessions**
+
+Setting up the event delegate for when the session is correctly created:
+
+```cpp
+void UPuzzlePlatformsGameInstance::Init()
+{
+	IOnlineSubsystem* Subsystem = IOnlineSubsystem::Get();
+	if (Subsystem != nullptr) {
+		UE_LOG(LogTemp, Warning, TEXT("Found subsystem %s"), *Subsystem->GetSubsystemName().ToString());
+		SessionInterface = Subsystem->GetSessionInterface();
+		if (SessionInterface.IsValid()) {
+			SessionInterface->OnCreateSessionCompleteDelegates.AddUObject(this, &UPuzzlePlatformsGameInstance::OnCreateSessionComplete); // THIS LINE
+		}
+	}
+	else {
+		UE_LOG(LogTemp, Warning, TEXT("Found no subsystem"));
+	}
+}
+```
+
+Creating the session when clicking on host
+
+```cpp
+void UPuzzlePlatformsGameInstance::Host()
+{
+	if (SessionInterface.IsValid())
+	{
+		FOnlineSessionSettings SessionSettings;
+		SessionInterface->CreateSession(0, TEXT("My Session Game"), SessionSettings);
+	}
+}
+```
+
+Traveling to the right map when the session is successfully created:
+
+```cpp
+void UPuzzlePlatformsGameInstance::OnCreateSessionComplete(FName SessionName, bool Success)
+{
+	if (!Success)
+	{
+		UE_LOG(LogTemp, Warning, TEXT("Could not create session"));
+		return;
+	}
+
+	if (Menu != nullptr)
+	{
+		Menu->Teardown();
+	}
+
+	UEngine* Engine = GetEngine();
+	if (!ensure(Engine != nullptr)) return;
+
+	Engine->AddOnScreenDebugMessage(0, 2, FColor::Green, TEXT("Hosting"));
+
+	UWorld* World = GetWorld();
+	if (!ensure(World != nullptr)) return;
+
+	World->ServerTravel("/Game/ThirdPersonCPP/Maps/ThirdPersonExampleMap?listen");
+}
+```
+
+**Destroying sessions**
+
+We add a event to the init function above:
+
+```cpp
+SessionInterface->OnDestroySessionCompleteDelegates.AddUObject(this, &UPuzzlePlatformsGameInstance::OnCreateSessionComplete);
+```
+Destroy the created session by name
+
+```cpp
+SessionInterface->DestroySession(TEXT("My Session Game"));
+```
+
+**Joining sessions**
+
+You can join sessions by doing this:
+
+```cpp
+SessionInterface->JoinSession(0, [SESSION_NAME], [Search result])
+```
+
+Finding is excluded from this document since it is a lot of code.
+
 ### _**5. How to use Seamless travel**_
+
+To enable Seamless travel, we need to add a transition map to the project settings and right before we use `World->ServerTravel()` set `bUseSeamlessTravel = true`.
+
+Normal map change flow: `ServerTravel -> All clients disconnect -> ServerTravel complete -> Clients connect`
+
+Seamless travel flow: `ServerTravel -> Clients travel to transition map -> Server loads new map -> Clients travel to new map`
 
 ## Section 4: State Synchronisation
 
