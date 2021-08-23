@@ -35,3 +35,14 @@ Things I learned during this section:
 Video:
 
 Code:
+
+## Section 3: State Synchronisation
+
+Things I learned during this section:
+1. Remote procedure calls (RPC's)
+2. How to use RPC's to execute code remotely. (Basically calling a move function on the client side and validating and executing the movement code on the server side.)
+3. How to replicate properties.
+
+Video:
+
+Code:
