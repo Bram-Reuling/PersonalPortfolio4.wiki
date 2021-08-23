@@ -36,7 +36,7 @@ Video:
 
 Code:
 
-## Section 3: State Synchronisation
+## Section 4: State Synchronisation
 
 Things I learned during this section:
 1. Remote procedure calls (RPC's)
