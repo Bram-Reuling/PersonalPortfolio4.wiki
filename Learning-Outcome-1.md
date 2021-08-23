@@ -35,7 +35,7 @@ void AMovingPlatform::BeginPlay()
 }
 ```
 
-4. Hosting & Joining servers with ServerTravel & ClientTravel.
+_**4. Hosting & Joining servers with ServerTravel & ClientTravel.**_
 
 **Hosting a server with ServerTravel:**
 
