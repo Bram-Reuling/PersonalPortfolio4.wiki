@@ -3,9 +3,9 @@
 
 Things I learned during this section:
 
-_**1. Connecting multiple players locally through the editor.**_
+### _**1. Connecting multiple players locally through the editor.**_
 
-_**2. Connecting multiple players locally through the command line.**_
+### _**2. Connecting multiple players locally through the command line.**_
 
 **Command structure:** `"[Path to UnrealEditor.exe]" "[Path to project .uproject file]" [Extra params]`
 
@@ -17,7 +17,7 @@ _**2. Connecting multiple players locally through the command line.**_
 
 `-log` is used to get more output from the console.
 
-_**3. How to replicate AActor's and the movement by using `SetReplicates(true)` & `SetReplicatesMovement(true)`.**_
+### _**3. How to replicate AActor's and the movement by using `SetReplicates(true)` & `SetReplicatesMovement(true)`.**_
 
 **Begin play of an actor in the scene:**
 
@@ -35,7 +35,7 @@ void AMovingPlatform::BeginPlay()
 }
 ```
 
-_**4. Hosting & Joining servers with ServerTravel & ClientTravel.**_
+### _**4. Hosting & Joining servers with ServerTravel & ClientTravel.**_
 
 **Hosting a server with ServerTravel:**
 
@@ -81,7 +81,7 @@ void UPuzzlePlatformsGameInstance::Join(const FString& Address)
 
 Things I learned during this section:
 
-_**1. How to include UMG into the project.**_
+### _**1. How to include UMG into the project.**_
 
 To include UMG into our project we need to add UMG to the dependency list in [ProjectName].Build.cs.
 
@@ -99,13 +99,13 @@ public class PuzzlePlatforms : ModuleRules
 }
 ```
 
-_**2. How to create UI with UMG.**_
+### _**2. How to create UI with UMG.**_
 
 To create a UI widget you need to do the following:
 
 `Content Browser -> Right Click -> User Interface -> Widget Blueprint.`
 
-_**3. How to access the UI classes in C++**_
+### _**3. How to access the UI classes in C++**_
 
 To access the new created blueprint we need to add some headers to the cpp file:
 
@@ -137,7 +137,7 @@ UPuzzlePlatformsGameInstance::UPuzzlePlatformsGameInstance(const FObjectInitiali
 }
 ```
 
-_**4. Display a widget to the viewport in C++.**_
+### _**4. Display a widget to the viewport in C++.**_
 
 ```cpp
 void UPuzzlePlatformsGameInstance::LoadMenu()
@@ -156,23 +156,66 @@ void UPuzzlePlatformsGameInstance::LoadMenu()
 ## Section 3: Online Multiplayer
 
 Things I learned during this section:
-1. How to use the Online Subsystem in Unreal Engine.
-2. How to use the NULL subsystem for testing
-3. How to use the Steam Online Subsystem
-4. How to create, find, destroy and join sessions.
-5. How to use Seamless travel
 
-Video:
+### _**1. How to use the Online Subsystem in Unreal Engine.**_
 
-Code:
+The Online Subsystem is a collection of interfaces that you can use to easily implement different online services into your game.
+
+You can get the IOnlineSubsystem like this:
+
+```cpp
+void UPuzzlePlatformsGameInstance::Init()
+{
+	IOnlineSubsystem* Subsystem = IOnlineSubsystem::Get();
+	if (Subsystem != nullptr) {
+		UE_LOG(LogTemp, Warning, TEXT("Found subsystem %s"), *Subsystem->GetSubsystemName().ToString());
+	}
+	else {
+		UE_LOG(LogTemp, Warning, TEXT("Found no subsystem"));
+	}
+}
+```
+
+### _**2. How to use the NULL subsystem for testing**_
+
+The NULL subsystem is a blanc subsystem primarily used for local testing. We can use the NULL subsystem by adding the following lines to the DefaultEngine.ini file:
+
+```ini
+[OnlineSubsystem]
+DefaultPlatformService=NULL
+```
+
+### _**3. How to use the Steam Online Subsystem**_
+
+We can enable the Steam OSS by replacing the previous lines with this:
+
+```ini
+[/Script/Engine.GameEngine]
++NetDriverDefinitions=(DefName="GameNetDriver",DriverClassName="OnlineSubsystemSteam.SteamNetDriver",DriverClassNameFallback="OnlineSubsystemUtils.IpNetDriver")
+
+[OnlineSubsystem]
+DefaultPlatformService=Steam
+
+[OnlineSubsystemSteam]
+bEnabled=true
+SteamDevAppId=480
+
+[/Script/OnlineSubsystemSteam.SteamNetDriver]
+NetConnectionClassName="OnlineSubsystemSteam.SteamNetConnection"
+```
+
+We also need to add the Steam Networking plugin into the project from the plugins tab.
+
+### _**4. How to create, find, destroy and join sessions.**_
+
+### _**5. How to use Seamless travel**_
 
 ## Section 4: State Synchronisation
 
 Things I learned during this section:
-1. Remote procedure calls (RPC's)
-2. How to use RPC's to execute code remotely. (Basically calling a move function on the client side and validating and executing the movement code on the server side.)
-3. How to replicate properties.
 
-Video:
+### _**1. Remote procedure calls (RPC's)**_
 
-Code:
+### _**2. How to use RPC's to execute code remotely. (Basically calling a move function on the client side and validating and executing the movement code on the server side.)**_
+
+### _**3. How to replicate properties.**_
