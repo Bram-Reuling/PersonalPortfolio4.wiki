@@ -80,14 +80,78 @@ void UPuzzlePlatformsGameInstance::Join(const FString& Address)
 ## Section 2: Menu System
 
 Things I learned during this section:
-1. How to include UMG into the project.
-2. How to create UI with UMG.
-3. How to access the UI classes in C++
-4. How to use interfaces in Unreal Engine.
 
-Video:
+_**1. How to include UMG into the project.**_
 
-Code:
+To include UMG into our project we need to add UMG to the dependency list in [ProjectName].Build.cs.
+
+```cs
+using UnrealBuildTool;
+
+public class PuzzlePlatforms : ModuleRules
+{
+	public PuzzlePlatforms(ReadOnlyTargetRules Target) : base(Target)
+	{
+		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
+
+		PublicDependencyModuleNames.AddRange(new string[] { "Core", "CoreUObject", "Engine", "InputCore", "HeadMountedDisplay", "UMG" });
+	}
+}
+```
+
+_**2. How to create UI with UMG.**_
+
+To create a UI widget you need to do the following:
+
+`Content Browser -> Right Click -> User Interface -> Widget Blueprint.`
+
+_**3. How to access the UI classes in C++**_
+
+To access the new created blueprint we need to add some headers to the cpp file:
+
+```cpp
+#include "UObject/ConstructorHelpers.h" // This holds the FClassFinder.
+#include "Blueprint/UserWidget.h"
+```
+
+We can find a specific class by using this code:
+
+```cpp
+//.h file
+private:
+	TSubclassOf<class UUserWidget> MenuClass;
+
+// .cpp file
+UPuzzlePlatformsGameInstance::UPuzzlePlatformsGameInstance(const FObjectInitializer & ObjectInitializer)
+{
+	UE_LOG(LogTemp, Warning, TEXT("GameInstance Constructor"));
+
+        // Find the widget at "Game/MenuSystem/WBP_MainMenu" and store it in a new variable called MenuBPClass
+	ConstructorHelpers::FClassFinder<UUserWidget> MenuBPClass(TEXT("/Game/MenuSystem/WBP_MainMenu"));
+     
+        // null pointer check
+	if (!ensure(MenuBPClass.Class != nullptr)) return;
+
+        // Assign the class of the found class to the UUserWidget variable
+	MenuClass = MenuBPClass.Class;
+}
+```
+
+_**4. Display a widget to the viewport in C++.**_
+
+```cpp
+void UPuzzlePlatformsGameInstance::LoadMenu()
+{
+	if (!ensure(MenuClass != nullptr)) return;
+
+        // Create the widget
+	UUserWidget* Menu = CreateWidget<UUserWidget>(this, MenuClass);
+	if (!ensure(Menu != nullptr)) return;
+
+        // Add the widget to the viewport
+	Menu->AddToViewport();
+}
+```
 
 ## Section 3: Online Multiplayer
 
