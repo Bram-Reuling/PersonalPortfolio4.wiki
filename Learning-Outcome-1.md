@@ -355,3 +355,49 @@ bool AGoKart::Server_MoveRight_Validate(float Value)
 ```
 
 ### _**3. How to replicate properties.**_
+
+To replicate values we need to set bReplicates to true in the actor.
+
+To replicate properties we need to mark them with `UPROPERTY(Replicated)`
+We also need to add a new function called GetLifetimeReplicatedProps.
+To trigger the replication process we just need to change the value of the properties on the server.
+
+```cpp
+//.h file
+UPROPERTY(Replicated)
+FVector ReplicatedLocation;
+
+UPROPERTY(Replicated)
+FRotator ReplicatedRotation;
+
+//.cpp file
+void AGoKart::GetLifetimeReplicatedProps(TArray< FLifetimeProperty > & OutLifetimeProps) const
+{
+	Super::GetLifetimeReplicatedProps(OutLifetimeProps);
+	DOREPLIFETIME(AGoKart, ReplicatedLocation); 
+	DOREPLIFETIME(AGoKart, ReplicatedRotation);
+}
+```
+
+We can also trigger code on replication using `UPROPERTY(ReplicatedUsing=[Ufunction function name])`.
+
+```cpp
+//.h file
+UPROPERTY(ReplicatedUsing=OnRep_ReplicatedTranform)
+FTransform ReplicatedTranform;
+
+UFUNCTION()
+void OnRep_ReplicatedTranform();
+
+//.cpp file
+void AGoKart::GetLifetimeReplicatedProps(TArray< FLifetimeProperty > & OutLifetimeProps) const
+{
+	Super::GetLifetimeReplicatedProps(OutLifetimeProps);
+	DOREPLIFETIME(AGoKart, ReplicatedTranform); 
+}
+
+void AGoKart::OnRep_ReplicatedTranform()
+{
+	SetActorTransform(ReplicatedTranform);
+}
+```
