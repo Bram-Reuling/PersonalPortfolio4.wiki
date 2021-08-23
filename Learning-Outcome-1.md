@@ -404,3 +404,9 @@ void AGoKart::OnRep_ReplicatedTranform()
 	SetActorTransform(ReplicatedTranform);
 }
 ```
+
+### Section 4 Video
+
+[Video](https://youtu.be/ylgR-JI0iUQ)
+
+The other 3 sections are not really interesting for a video. Most of it is implemented in LO 2.
