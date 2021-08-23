@@ -6,6 +6,8 @@ Things I learned during this section:
 
 ### _**1. Connecting multiple players locally through the editor.**_
 
+You do this by going to `Three vertical dots next to play -> Multiplayer Options -> Net Mode = Play as Listen Server && Three vertical dots -> Multiplayer Options -> Number of Players = [Number of players, duh] & Press play`
+
 ### _**2. Connecting multiple players locally through the command line.**_
 
 **Command structure:** `"[Path to UnrealEditor.exe]" "[Path to project .uproject file]" [Extra params]`
