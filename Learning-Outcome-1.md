@@ -1,7 +1,5 @@
 # Learning Outcome 1: Unreal C++ Multiplayer Master course.
 
-**_Disclaimer: My original idea was to make a video and upload the code from the assignments but they used some self made assets in the course so I do not think I have the rights to distribute those things._**
-
 ## Section 1: Connecting Players
 
 Things I learned during this section:
