@@ -39,7 +39,7 @@ void AMovingPlatform::BeginPlay()
 
 **Hosting a server with ServerTravel:**
 
-ServerTravel is called in the game instance, but can be called everywhere on the **SERVER**.
+ServerTravel is called in the game instance.
 
 > GameInstance: high-level manager object for an instance of the running game. Spawned at game creation and not destroyed until game instance is shut down. Running as a standalone game, there will be one of these. Running in PIE (play-in-editor) will generate one of these per PIE instance.
 
@@ -54,6 +54,26 @@ void UPuzzlePlatformsGameInstance::Host()
     
     // Travel with all the connected clients to a new map.
     World->ServerTravel("/Game/ThirdPersonCPP/Maps/ThirdPersonExampleMap");
+}
+```
+
+**Joining a server with ClientTravel:**
+
+ServerTravel is called in the game instance.
+
+> GameInstance: high-level manager object for an instance of the running game. Spawned at game creation and not destroyed until game instance is shut down. Running as a standalone game, there will be one of these. Running in PIE (play-in-editor) will generate one of these per PIE instance.
+
+```cpp
+void UPuzzlePlatformsGameInstance::Join(const FString& Address)
+{
+    // Getting the player controller. 
+    APlayerController* PlayerController = GetFirstPlayerController();
+
+    // Ensure that PlayerController is not a null pointer
+    if (!ensure(PlayerController != nullptr)) return;
+    
+    // Connects the client to the specified IP Adress
+    PlayerController->ClientTravel(Address, ETravelType::TRAVEL_Absolute);
 }
 ```
 
