@@ -407,6 +407,6 @@ void AGoKart::OnRep_ReplicatedTranform()
 
 ### Section 4 Video
 
-[Video](https://youtu.be/ylgR-JI0iUQ)
+[Video](https://youtu.be/XDobuP4hmtY)
 
 The other 3 sections are not really interesting for a video. Most of it is implemented in LO 2.
